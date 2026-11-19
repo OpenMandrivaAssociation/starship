@@ -2,17 +2,19 @@
 
 Name:           starship
 Version:        1.27.0
-Release:        1
+Release:        2
 Summary:        Minimal, blazing-fast, and infinitely customizable prompt for any shell
 License:        ISC
 Group:          Shells
 URL:            https://starship.rs
 Source0:        https://github.com/starship/starship/archive/v%{version}/%{name}-%{version}.tar.gz
 Source1:        %{name}-%{version}-vendor.tar.xz
+Source2:        starship.toml
 BuildRequires:  rust-packaging
 # Required by the upstream test suite in %%check
 BuildRequires:  git-core
 BuildRequires:  timezone
+Recommends:     fonts-ttf-nerd-hack
 
 %description
 Starship is the minimal, blazing-fast, and infinitely customizable prompt for
@@ -60,6 +62,7 @@ rm -rf "$_starship_testhome"
 
 %install
 install -D -m 0755 target/release/%{name} %{buildroot}%{_bindir}/%{name}
+install -D -m 0644 %{SOURCE2} %{buildroot}%{_sysconfdir}/starship.toml
 install -d %{buildroot}%{_datadir}/bash-completion/completions \
            %{buildroot}%{_datadir}/fish/vendor_completions.d \
            %{buildroot}%{_datadir}/zsh/site-functions
@@ -70,6 +73,7 @@ install -d %{buildroot}%{_datadir}/bash-completion/completions \
 %files
 %license LICENSE
 %doc README.md
+%config(noreplace) %{_sysconfdir}/starship.toml
 %{_bindir}/%{name}
 
 %files bash-completion
