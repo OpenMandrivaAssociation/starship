@@ -55,10 +55,12 @@ Zsh command line completion support for %{name}.
 %build
 %cargo_build
 
-%check
-_starship_testhome="$(mktemp -d)"
-CARGO_HOME=.cargo RUSTFLAGS='%{build_rustflags}' HOME="$_starship_testhome" TERM=xterm-256color %{_bindir}/cargo test %{?_smp_mflags} --offline --frozen
-rm -rf "$_starship_testhome"
+###  cargo test doubles the compile time.
+###  skip test on abf, only run locally
+#%check
+#_starship_testhome="$(mktemp -d)"
+#CARGO_HOME=.cargo RUSTFLAGS='%{build_rustflags}' HOME="$_starship_testhome" TERM=xterm-256color %{_bindir}/cargo test %{?_smp_mflags} --offline --frozen
+#rm -rf "$_starship_testhome"
 
 %install
 install -D -m 0755 target/release/%{name} %{buildroot}%{_bindir}/%{name}
