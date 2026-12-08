@@ -1,8 +1,8 @@
 %global __cargo_skip_build 0
 
 Name:           starship
-Version:        1.27.0
-Release:        2
+Version:        1.28.0
+Release:        1
 Summary:        Minimal, blazing-fast, and infinitely customizable prompt for any shell
 License:        ISC
 Group:          Shells
@@ -62,7 +62,7 @@ rm -rf "$_starship_testhome"
 
 %install
 install -D -m 0755 target/release/%{name} %{buildroot}%{_bindir}/%{name}
-install -D -m 0644 %{SOURCE2} %{buildroot}%{_sysconfdir}/starship.toml
+install -D -m 0644 %{SOURCE2} %{buildroot}%{_sysconfdir}/%{name}/%{name}.toml
 install -d %{buildroot}%{_datadir}/bash-completion/completions \
            %{buildroot}%{_datadir}/fish/vendor_completions.d \
            %{buildroot}%{_datadir}/zsh/site-functions
@@ -73,7 +73,7 @@ install -d %{buildroot}%{_datadir}/bash-completion/completions \
 %files
 %license LICENSE
 %doc README.md
-%config(noreplace) %{_sysconfdir}/starship.toml
+%config(noreplace) %{_sysconfdir}/%{name}/%{name}.toml
 %{_bindir}/%{name}
 
 %files bash-completion
